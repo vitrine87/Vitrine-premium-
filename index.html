@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitrine Black | Luxo & Ofertas</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="particles-js"></div>
+    <div id="dynamic-glow"></div>
+
+    <a href="https://wa.me/seu-numero" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+        <span>Suporte VIP</span>
+    </a>
+
+    <div class="container">
+        <nav class="user-bar">
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <button class="auth-btn" onclick="document.getElementById('modalLogin').classList.add('active')">
+                    <i class="fas fa-user-shield"></i> Admin
+                </button>
+                <button id="theme-toggle" class="auth-btn">
+                    <i class="fas fa-sun"></i>
+                </button>
+            </div>
+            
+            <div class="wishlist-trigger" onclick="window.setTheme('favoritos', '#ff007f', this)">
+                <i class="fas fa-heart" style="color: white;"></i>
+                <div id="wishlist-count">0</div>
+            </div>
+        </nav>
+
+        <header>
+            <div class="brand">
+                <h1>VITRINE <span class="text-gold">BLACK</span></h1>
+                <p class="subtitle">Curadoria Premium de Ofertas Selecionadas</p>
+            </div>
+
+            <div class="top-banner">
+                <a href="#">✨ GRUPO DE ACHADOS E OFERTAS EXCLUSIVAS</a>
+            </div>
+        </header>
+
+        <section class="search-section">
+            <div class="search-box">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchInput" placeholder="O que você deseja encontrar hoje?">
+                <i class="fas fa-microphone" id="voiceBtn" title="Pesquisar por voz"></i>
+            </div>
+
+            <div class="categories-bar" id="categoryBar">
+                <button class="cat-btn active">CARREGANDO...</button>
+            </div>
+        </section>
+
+        <main class="products-grid" id="productsGrid"></main>
+
+        <div id="sentinel">
+            <div class="loader-dots"><div></div><div></div><div></div></div>
+        </div>
+    </div> <div id="openAdmin" class="admin-trigger" onclick="document.getElementById('modalAdmin').classList.add('active')">
+        <i class="fas fa-plus"></i>
+    </div>
+
+    <div id="modalLogin" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="this.closest('.modal').classList.remove('active')">&times;</span>
+            <h2 style="margin-bottom:20px; text-align:center;">Acesso Restrito</h2>
+            <div style="display:flex; flex-direction:column; gap:15px;">
+                <input type="email" id="user-name" placeholder="E-mail" style="padding:12px; border-radius:8px; border:1px solid #333; background:#000; color:#fff;">
+                <input type="password" id="user-pass" placeholder="Senha" style="padding:12px; border-radius:8px; border:1px solid #333; background:#000; color:#fff;">
+                <button onclick="window.adminLogin()" class="btn-buy" style="cursor:pointer; width:100%;">ENTRAR</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalAdmin" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close" onclick="this.closest('.modal').classList.remove('active')">&times;</span>
+            <h2 style="margin-bottom:20px;">Cadastrar Novo Produto</h2>
+            <form id="productForm">
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+                    <input type="text" id="p-nome" placeholder="Nome do Produto" required style="grid-column: 1 / -1; padding:10px;">
+                    <input type="text" id="p-preco-de" placeholder="Preço De (Ex: 199.90)">
+                    <input type="text" id="p-preco-por" placeholder="Preço Por (Ex: 149.90)" required>
+                    <input type="url" id="p-link" placeholder="Link de Compra" required style="grid-column: 1 / -1; padding:10px;">
+                    
+                    <div style="grid-column: 1 / -1;">
+                        <label>Imagem (Arquivo ou URL):</label>
+                        <input type="file" id="p-file" accept="image/*" style="margin-top:5px;">
+                        <input type="url" id="p-url" placeholder="Ou cole a URL da imagem" style="margin-top:5px; width:100%;">
+                    </div>
+
+                    <select id="p-cat-select" style="padding:10px;">
+                        <option value="">Selecione a Categoria</option>
+                    </select>
+                    
+                    <div style="display:flex; gap:5px;">
+                        <input type="text" id="new-cat-input" placeholder="Nova Categoria" style="flex:1;">
+                        <input type="color" id="new-cat-color" value="#D4AF37" style="width:40px;">
+                    </div>
+
+                    <textarea id="p-desc" placeholder="Descrição (Use #OFERTA para ativar o timer)" style="grid-column: 1 / -1; height:80px; padding:10px;"></textarea>
+                </div>
+                <button type="submit" class="btn-buy" style="width:100%; margin-top:20px; cursor:pointer;">PUBLICAR PRODUTO</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modalEdit" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close" onclick="this.closest('.modal').classList.remove('active')">&times;</span>
+            <h2 style="margin-bottom:20px;">Editar Produto</h2>
+            <form id="editProductForm">
+                <input type="hidden" id="edit-p-id">
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+                    <input type="text" id="edit-p-nome" placeholder="Nome" required style="grid-column: 1 / -1; padding:10px;">
+                    <input type="text" id="edit-p-preco-de" placeholder="Preço De">
+                    <input type="text" id="edit-p-preco-por" placeholder="Preço Por" required>
+                    <input type="url" id="edit-p-link" placeholder="Link de Compra" required style="grid-column: 1 / -1; padding:10px;">
+                    
+                    <div style="grid-column: 1 / -1;">
+                        <label>Trocar Imagem (URL):</label>
+                        <input type="url" id="edit-p-url" placeholder="URL da imagem" style="margin-top:5px; width:100%;">
+                    </div>
+
+                    <select id="edit-p-cat-select" style="padding:10px; grid-column: 1 / -1;"></select>
+
+                    <textarea id="edit-p-desc" placeholder="Descrição" style="grid-column: 1 / -1; height:80px; padding:10px;"></textarea>
+                </div>
+                <button type="submit" class="btn-buy" style="width:100%; margin-top:20px; cursor:pointer;">SALVAR ALTERAÇÕES</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

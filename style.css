@@ -1,0 +1,610 @@
+/* ======================================================
+   1. VARIÁVEIS GLOBAIS
+====================================================== */
+:root {
+  --bg-color: #030303;
+  --gold: #D4AF37;
+  --accent: #D4AF37;
+  --card-bg: #0f0f0f;
+  --white: #ffffff;
+  --gray: #8a8a8a;
+  --whatsapp: #25d366;
+  --card-color: #D4AF37; 
+}
+
+/* ======================================================
+   2. RESET E BASE
+====================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-color);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+
+    /* ====================================================== 
+  3. BACKGROUND EFFECTS (OTIMIZADO PARA ALTA PERFORMANCE)
+   ====================================================== */
+#particles-js,
+#dynamic-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  /* Força o uso da GPU para evitar engasgos em telas grandes */
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+#particles-js { 
+  z-index: -1; /* Ajustado para não sobrepor elementos interativos */
+  /* Brilho individual nas partículas para efeito de luxo */
+  filter: drop-shadow(0 0 3px var(--accent)); 
+}
+
+#dynamic-glow {
+  z-index: -2;
+  opacity: 0.3; /* Aumentado levemente para melhor exposição em monitores grandes */
+  background: radial-gradient(
+    circle at 50% -10%,
+    var(--accent) 0%,
+    transparent 75% /* Expansão do brilho para preencher melhor o fundo */
+  );
+  
+  /* Suavização extrema do gradiente para evitar artefatos visuais */
+  filter: blur(60px); 
+  
+  transition: background 0.8s ease, transform 0.4s ease, opacity 0.4s ease;
+  backface-visibility: hidden;
+  perspective: 1000;
+}
+/* ======================================================
+   4. LAYOUT & WHATSAPP
+====================================================== */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  background: var(--whatsapp);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 50px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-decoration: none;
+  z-index: 1000;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(37,211,102,.35);
+  transition: transform .3s ease;
+}
+
+.whatsapp-float:hover { transform: translateY(-6px) scale(1.05); }
+
+
+   /* ====================================================== 
+5. USER BAR & HEADER (CORRIGIDO: COMPACTAÇÃO VISUAL)
+====================================================== */
+.user-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;      /* Reduzido de 20px para 10px para subir o conteúdo */
+  position: relative;
+  z-index: 5;
+}
+
+.auth-btn {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: .8rem;
+  transition: 0.3s;
+}
+
+.auth-btn:hover { background: var(--accent); color: #000; }
+
+.wishlist-trigger {
+  width: 45px;
+  height: 45px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: 0.4s;
+}
+
+#wishlist-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #ff007f;
+  color: #fff;
+  font-size: 11px;
+  font-weight: bold;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--bg-color);
+  z-index: 10;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+header { 
+  padding: 15px 0;      /* Reduzido drasticamente de 40px para 15px */
+  text-align: center; 
+  z-index: 5; 
+  position: relative; 
+}
+
+.brand h1 { 
+  font-family: 'Playfair Display', serif; 
+  font-size: 3.5rem; 
+  margin: 0;            /* Remove margens padrão que criam buracos no topo */
+  line-height: 1.1;
+}
+
+.subtitle {
+  font-family: 'Inter', sans-serif; 
+  font-weight: 300;
+  font-size: 0.85rem;
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  opacity: 0.8;
+  margin-top: 5px;      /* Reduzido de 15px para 5px para aproximar do título */
+  margin-bottom: 20px;  /* Espaço controlado antes do banner */
+  display: block;
+  animation: fadeInSubtitle 1s ease-out;
+}
+
+.top-banner {
+  border: 1px solid var(--accent);
+  background: rgba(255,255,255,.05);
+  padding: 10px 18px;
+  border-radius: 50px;
+  display: inline-block;
+  margin-top: 5px;      /* Adicionado para garantir proximidade com o subtítulo */
+  margin-bottom: 0;     /* Remove o espaço que empurrava a barra de busca para baixo */
+}
+
+.top-banner a { color: var(--accent); font-size: .8rem; text-decoration: none; }
+
+.text-gold { color: var(--accent); transition: color .4s ease; }
+
+@keyframes fadeInSubtitle {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 0.8; transform: translateY(0); }
+}
+/* ======================================================
+   6. SEARCH & CATEGORIES
+====================================================== */
+.search-box { max-width: 500px; margin: 40px auto; position: relative; }
+
+.search-box input {
+  width: 100%;
+  padding: 15px 50px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid #333;
+  border-radius: 50px;
+  color: #fff;
+  outline: none;
+}
+
+.search-icon { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: var(--accent); }
+
+.categories-bar { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+.cat-btn {
+  background: rgba(255,255,255,.03);
+  border: 1px solid #222;
+  color: #777;
+  padding: 10px 22px;
+  border-radius: 50px;
+  font-size: .7rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.cat-btn.active {
+  border-color: var(--cat-color, var(--gold));
+  color: var(--cat-color, var(--gold));
+  box-shadow: 0 0 15px var(--cat-color, rgba(212, 175, 55, 0.4));
+  background: rgba(255,255,255,0.08);
+}
+
+/* --- ESTILO DO BOTÃO DE VOZ (MICROFONE) --- */
+#voiceBtn {
+  position: absolute;
+  right: 20px;          /* Ajuste aqui para mover horizontalmente */
+  top: 50%;             /* Centraliza verticalmente */
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: var(--accent); /* Cor dourada padrão */
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  font-size: 1.1rem;
+  z-index: 10;          /* Garante que fique acima do input */
+  padding: 5px;
+}
+
+#voiceBtn:hover {
+  transform: translateY(-50%) scale(1.2);
+  filter: drop-shadow(0 0 5px var(--accent));
+}
+
+/* Estado Ativo: Quando o usuário está falando */
+#voiceBtn.voice-active {
+  color: #ff0000 !important; /* Muda para vermelho */
+  animation: pulse-mic 1.5s infinite;
+}
+
+/* Animação de Pulsação do Microfone */
+@keyframes pulse-mic {
+  0% { 
+    transform: translateY(-50%) scale(1); 
+    filter: drop-shadow(0 0 2px rgba(255, 0, 0, 0.5)); 
+  }
+  50% { 
+    transform: translateY(-50%) scale(1.3); 
+    filter: drop-shadow(0 0 12px rgba(255, 0, 0, 0.8)); 
+  }
+  100% { 
+    transform: translateY(-50%) scale(1); 
+    filter: drop-shadow(0 0 2px rgba(255, 0, 0, 0.5)); 
+  }
+}
+
+/* ======================================================
+   7. GRID E CARDS (MODIFICADO)
+====================================================== */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px,1fr));
+  gap: 30px;
+  padding: 50px 0 120px;
+  z-index: 5;
+  position: relative;
+}
+
+.card-wrap {
+  opacity: 1;
+  transition: 0.4s ease;
+}
+
+.card-3d {
+  background: var(--card-bg);
+  border-radius: 20px;
+  height: 480px;
+  position: relative;
+  border: 1px solid rgba(255,255,255,.05);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  overflow: hidden;
+}
+
+.card-3d:hover {
+  box-shadow: 0 10px 40px var(--card-color); 
+  transform: translateY(-10px);
+  border-color: var(--card-color) !important;
+}
+
+/* MODIFICAÇÃO 1: Botões de Ação do Usuário (Direita) */
+.card-actions {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex !important;
+  flex-direction: row !important; /* Lado a lado */
+  gap: 8px;
+  z-index: 10;
+}
+
+/* MODIFICAÇÃO 2: Estilo dos Botões WhatsApp e Favorito */
+.wish-btn, .share-btn {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  background: rgba(0,0,0,0.7) !important;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255,255,255,0.2) !important;
+  color: #fff !important;
+  cursor: pointer;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+  text-decoration: none;
+  font-size: 16px !important;
+}
+
+.wish-btn.active { background: #ff007f !important; border-color: #ff007f !important; }
+.share-btn:hover { background: var(--whatsapp) !important; border-color: var(--whatsapp) !important; }
+
+/* MODIFICAÇÃO 3: Botões Administrativos (Esquerda) */
+.admin-actions {
+    display: flex;
+    gap: 6px;
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 10;
+}
+
+.edit-btn, .del-btn {
+    width: 32px !important;
+    height: 32px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.7) !important;
+    border: 1px solid rgba(212, 175, 55, 0.4) !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.edit-btn:hover { background: var(--gold) !important; color: #000 !important; }
+.del-btn:hover { background: #ff4444 !important; border-color: #ff4444 !important; }
+
+.card-img {
+  height: 55%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  z-index: 1;
+}
+
+.card-info { padding: 20px; text-align: center; }
+
+.badge-cat {
+  font-size: 0.65rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  color: #000;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: inline-block;
+}
+
+.card-info h3 { font-size: 1.1rem; margin-bottom: 10px; height: 2.4em; overflow: hidden; }
+
+.price-old { color: var(--gray); text-decoration: line-through; font-size: 0.85rem; display: block; }
+
+.price-current { font-size: 1.6rem; font-weight: 800; display: block; margin: 5px 0; }
+
+.btn-buy {
+  display: block;
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 50px;
+  border: 1px solid var(--card-color);
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn-buy:hover { background: var(--card-color); color: #000; box-shadow: 0 0 20px var(--card-color); }
+
+/* ======================================================
+   8. FLASH DEAL & SKELETON
+====================================================== */
+.flash-deal-timer {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: #ff0000;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-weight: 900;
+  font-size: 0.75rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  animation: pulse-red 2s infinite;
+}
+
+@keyframes pulse-red {
+  0% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(255, 0, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); }
+}
+
+.skeleton-card {
+  height: 480px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+
+/* ======================================================
+   9. MODAIS & ADMIN
+====================================================== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999 !important; /* Garante que fique acima de tudo */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.9);
+}
+.modal.active {
+    display: flex !important; /* Força a exibição quando ativo */
+}
+
+.modal-content { background: #0a0a0a; width: 100%; max-width: 520px; padding: 40px; border-radius: 25px; border: 1px solid var(--accent); position: relative; }
+.modal-large { max-width: 750px; }
+.close { position: absolute; top: 20px; right: 25px; cursor: pointer; font-size: 1.5rem; }
+
+.admin-trigger {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #0100;
+  font-size: 1.5rem;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1000;
+}
+.admin-trigger, .auth-btn {
+    pointer-events: auto !important;
+    cursor: pointer;
+}
+/* ======================================================
+   10. RESPONSIVO & ANIMAÇÕES
+====================================================== */
+@media (max-width: 768px) {
+  .brand h1 { font-size: 2.2rem; }
+  .products-grid { grid-template-columns: 1fr; }
+  .whatsapp-float span { display: none; }
+  .whatsapp-float { padding: 15px; bottom: 20px; left: 20px; }
+}
+
+#btn-todos.active {
+    --cat-color: #D4AF37 !important;
+    border-color: #D4AF37 !important;
+    color: #D4AF37 !important;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.6) !important;
+}
+
+#productsGrid { transition: opacity 0.4s ease-in-out; }
+.card-wrap { animation: fadeIn 0.5s ease forwards; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#sentinel {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 0;
+  width: 100%;
+}
+
+.loader-dots { display: flex; gap: 8px; }
+.loader-dots div {
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: bounce 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes bounce {
+  from { transform: translateY(0); opacity: 0.4; }
+  to { transform: translateY(-10px); opacity: 1; }
+}
+
+/* Quando o corpo tiver a classe .light-mode, as cores invertem */
+body.light-mode {
+  --bg-color: #f9f9f9;     /* Branco off-white luxuoso */
+  --card-bg: #ffffff;      /* Card branco puro */
+  --white: #030303;        /* Textos pretos */
+  --gray: #666666;
+  --accent: #B8860B;       /* Um dourado um pouco mais escuro para contraste no branco */
+}
+
+/* Ajuste no brilho de fundo para o modo claro */
+body.light-mode #dynamic-glow {
+  opacity: 0.1;
+  background: radial-gradient(circle at 50% -20%, var(--accent) 0%, transparent 50%);
+}
+/* Localize ou adicione no style.css */
+.modal-large {
+  max-width: 800px;
+  width: 95%;          /* Garante margens em telas pequenas */
+  max-height: 90vh;    /* Evita que o modal saia da tela verticalmente */
+  overflow-y: auto;    /* Permite scroll se o formulário for longo */
+  padding: 30px;
+}
+/* Adicione estas regras para organizar os campos */
+#productForm .form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 15px;
+}
+
+/* Garante que campos longos ocupem a linha toda */
+#p-nome, #p-link, #p-desc, .full-width {
+  grid-column: 1 / -1;
+}
+
+#productForm input, 
+#productForm select, 
+#productForm textarea {
+  width: 100%;
+  padding: 12px;
+  background: #111;
+  border: 1px solid #333;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+.search-section {
+  position: relative;
+}
+
+/* Sombra suave nas laterais para indicar que há mais botões */
+.search-section::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 40px;
+  height: 45px; /* Altura aproximada da barra de categorias */
+  background: linear-gradient(to right, transparent, var(--bg-color));
+  pointer-events: none;
+  z-index: 6;
+}
