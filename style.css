@@ -501,110 +501,76 @@ header {
     cursor: pointer;
 }
 /* ======================================================
-   10. RESPONSIVO & ANIMAÇÕES
+   10. RESPONSIVO (2 COLUNAS + TEXTO CENTRALIZADO)
 ====================================================== */
 @media (max-width: 768px) {
-  .brand h1 { font-size: 2.2rem; }
-  .products-grid { grid-template-columns: 1fr; }
-  .whatsapp-float span { display: none; }
-  .whatsapp-float { padding: 15px; bottom: 20px; left: 20px; }
-}
+  .container { padding: 0 10px; }
 
-#btn-todos.active {
-    --cat-color: #D4AF37 !important;
-    border-color: #D4AF37 !important;
-    color: #D4AF37 !important;
-    box-shadow: 0 0 15px rgba(212, 175, 55, 0.6) !important;
-}
+  .products-grid { 
+    grid-template-columns: 1fr 1fr; 
+    gap: 10px; 
+    padding: 20px 0 80px;
+  }
 
-#productsGrid { transition: opacity 0.4s ease-in-out; }
-.card-wrap { animation: fadeIn 0.5s ease forwards; }
+  .card-3d { 
+    height: auto;           /* Altura dinâmica para não esticar */
+    min-height: 280px; 
+    display: flex;
+    flex-direction: column;
+  }
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(15px); }
-    to { opacity: 1; transform: translateY(0); }
-}
+  .card-img {
+    height: 170px;          /* Altura fixa para manter o padrão */
+    flex-shrink: 0;
+  }
 
-#sentinel {
-  display: none;
-  justify-content: center;
-  align-items: center;
-  padding: 40px 0;
-  width: 100%;
-}
+  .card-info { 
+    padding: 12px 8px; 
+    text-align: center;      /* Centraliza textos (h3, preços) */
+    display: flex;
+    flex-direction: column;
+    align-items: center;     /* Centraliza elementos flex (badges, botões) */
+    justify-content: space-between;
+    flex-grow: 1;
+  }
 
-.loader-dots { display: flex; gap: 8px; }
-.loader-dots div {
-  width: 10px;
-  height: 10px;
-  background: var(--accent);
-  border-radius: 50%;
-  animation: bounce 0.5s ease-in-out infinite alternate;
-}
+  .card-info h3 { 
+    font-size: 0.85rem; 
+    line-height: 1.2;
+    height: 2.4em; 
+    margin-bottom: 8px;
+    width: 100%;
+  }
 
-@keyframes bounce {
-  from { transform: translateY(0); opacity: 0.4; }
-  to { transform: translateY(-10px); opacity: 1; }
-}
+  .card-price {
+    display: flex;
+    flex-direction: column;
+    align-items: center;    /* Garante que o preço antigo e novo fiquem centrados */
+    gap: 2px;
+  }
 
-/* Quando o corpo tiver a classe .light-mode, as cores invertem */
-body.light-mode {
-  --bg-color: #f9f9f9;     /* Branco off-white luxuoso */
-  --card-bg: #ffffff;      /* Card branco puro */
-  --white: #030303;        /* Textos pretos */
-  --gray: #666666;
-  --accent: #B8860B;       /* Um dourado um pouco mais escuro para contraste no branco */
-}
+  .price-current { 
+    font-size: 1.1rem; 
+    margin: 0;
+  }
 
-/* Ajuste no brilho de fundo para o modo claro */
-body.light-mode #dynamic-glow {
-  opacity: 0.1;
-  background: radial-gradient(circle at 50% -20%, var(--accent) 0%, transparent 50%);
-}
-/* Localize ou adicione no style.css */
-.modal-large {
-  max-width: 800px;
-  width: 95%;          /* Garante margens em telas pequenas */
-  max-height: 90vh;    /* Evita que o modal saia da tela verticalmente */
-  overflow-y: auto;    /* Permite scroll se o formulário for longo */
-  padding: 30px;
-}
-/* Adicione estas regras para organizar os campos */
-#productForm .form-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 15px;
-}
+  /* Centralização total do botão de ação */
+  .btn-buy {
+    width: 100%;            /* Ocupa a largura total do card-info */
+    max-width: 140px;       /* Mas não fica largo demais */
+    padding: 8px;
+    font-size: 0.75rem;
+    text-align: center;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 
-/* Garante que campos longos ocupem a linha toda */
-#p-nome, #p-link, #p-desc, .full-width {
-  grid-column: 1 / -1;
-}
+  /* Ajuste dos ícones de ação na imagem */
+  .card-actions { top: 8px; right: 8px; gap: 6px; }
+  .wish-btn, .share-btn { width: 32px !important; height: 32px !important; font-size: 14px !important; }
 
-#productForm input, 
-#productForm select, 
-#productForm textarea {
-  width: 100%;
-  padding: 12px;
-  background: #111;
-  border: 1px solid #333;
-  color: #fff;
-  border-radius: 8px;
-  font-size: 0.9rem;
-}
-.search-section {
-  position: relative;
-}
-
-/* Sombra suave nas laterais para indicar que há mais botões */
-.search-section::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 40px;
-  height: 45px; /* Altura aproximada da barra de categorias */
-  background: linear-gradient(to right, transparent, var(--bg-color));
-  pointer-events: none;
-  z-index: 6;
+  /* Ajuste da logo para mobile */
+  .brand h1 { font-size: 2rem; }
 }
